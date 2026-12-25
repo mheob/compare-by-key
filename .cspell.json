@@ -8,10 +8,10 @@
 		"**/logs",
 		"**/node_modules",
 		"**/package.json",
-		"**/pnpm-lock.yaml",
+		"**/pnpm-lock.yaml"
 	],
 	"import": ["@cspell/dict-de-de/cspell-ext.json"],
 	"language": "en,de,lorem",
 	"version": "0.2",
-	"words": ["esnext", "mheob", "tsdown"],
+	"words": ["commitlint", "esnext", "mheob", "oxfmt", "oxlint", "vite", "vitest", "voidzero"]
 }

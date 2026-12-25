@@ -15,6 +15,6 @@ description: Create a git commit
 - create changeset if needed (at least an empty changeset); don't write the change message too short
 - create a single git commit based on the above changes
 
-Use conventional commits with a title length of max 50 characters. See @commitlint.config.js for more details.
+Use conventional commits with a title length of max 50 characters. See @commitlint.config.ts for more details.
 
 Please omit mention Claude as author and generator.
