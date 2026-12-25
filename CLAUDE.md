@@ -50,7 +50,7 @@ pnpm vitest src/index.test.ts --watch  # Watch specific test file
 ## Build Configuration
 
 - **tsdown** ([tsdown.config.ts](tsdown.config.ts)): Bundles to ESM format with minification and type declarations
-- **TypeScript**: Extends `@mheob/tsconfig/base` with output to `dist/`
+- **TypeScript**: Options in [tsconfig.json](tsconfig.json), output to `dist/`
 - **Vitest**: Tests are colocated as `*.test.ts` files in `src/`
 
 ## Package Manager
