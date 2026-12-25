@@ -1,8 +1,7 @@
 {
 	"recommendations": [
-		"dbaeumer.vscode-eslint",
+		"VoidZero.vite-plus-extension-pack",
 		"editorconfig.editorconfig",
-		"esbenp.prettier-vscode",
 		"sonarsource.sonarlint-vscode",
 		"streetsidesoftware.code-spell-checker",
 		"streetsidesoftware.code-spell-checker-german"

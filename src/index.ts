@@ -1,5 +1,26 @@
 type Direction = 'ASC' | 'DESC';
 
+/** The result of a comparison when the first item belongs before the second one. */
+const BEFORE = -1;
+
+/**
+ * Reads the value to compare, with strings in upper case, so the comparison ignores the case.
+ *
+ * @param item - The object to read from.
+ * @param keys - The path to the property.
+ * @returns The value at the path.
+ */
+function getComparable(item: unknown, keys: readonly string[]): number | string {
+	let value = item;
+	for (const key of keys) {
+		// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The caller vouches for the path.
+		value = (value as Readonly<Record<string, unknown>>)[key];
+	}
+
+	// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Any type can arrive here; `<` and `>` compare it by the rules of JavaScript.
+	return typeof value === 'string' ? value.toUpperCase() : (value as number);
+}
+
 /**
  * Sorts an array by a specified key, in ascending or descending order.
  *
@@ -14,30 +35,24 @@ type Direction = 'ASC' | 'DESC';
  *                    Defaults to "ASC".
  * @returns A comparison function that can be used to sort an array.
  */
-export default function byKey(key: string, direction: Direction = 'ASC') {
+export default function byKey(
+	key: string,
+	direction: Direction = 'ASC',
+	// oxlint-disable-next-line typescript/no-explicit-any, typescript/explicit-module-boundary-types -- The published signature: it accepts objects of every type.
+): (a: any, b: any) => number {
 	const keys = key.split('.');
 
-	// eslint-disable-next-line ts/no-explicit-any
-	return (a: any, b: any) => {
-		let index = 0;
-
-		// Access nested property
-		while (index < keys.length) {
-			a = a[keys[index]];
-			b = b[keys[index]];
-			index++;
-		}
-
-		const variantA = typeof a === 'string' ? a.toUpperCase() : a;
-		const variantB = typeof b === 'string' ? b.toUpperCase() : b;
+	return (a: unknown, b: unknown) => {
+		const valueA = getComparable(a, keys);
+		const valueB = getComparable(b, keys);
 
 		let comparison = 0;
-		if (variantA > variantB) {
+		if (valueA > valueB) {
 			comparison = 1;
-		} else if (variantA < variantB) {
-			comparison = -1;
+		} else if (valueA < valueB) {
+			comparison = BEFORE;
 		}
 
-		return direction === 'ASC' ? comparison : comparison * -1;
+		return direction === 'ASC' ? comparison : -comparison;
 	};
 }
